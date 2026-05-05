@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML5 Forms Ultra Cheatsheet</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    margin: 8mm;
+    line-height: 1.3;
+}
+h1 { text-align:center; font-size:16px; margin-bottom:5px; }
+h2 { font-size:12px; border-bottom:1px solid #000; margin:6px 0 3px; }
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:5px;
+}
+th, td {
+    border:1px solid #000;
+    padding:3px;
+}
+th { background:#eee; }
+
+code {
+    background:#f4f4f4;
+    padding:1px 2px;
+}
+
+.small { font-size:9px; }
+
+@media print {
+    body { margin: 6mm; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>HTML5 FORMS</h1>
+
+<!-- REAL FORM -->
+ <h2>1. Real World Form</h2>
+
+<table>
+<tr><th>Field</th><th>Code Example</th><th>Purpose</th></tr>
+
+<tr>
+<td>Name</td>
+<td><code>&lt;input type="text" name="name" placeholder="Enter name" required&gt;</code></td>
+<td>Basic text input</td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td><code>&lt;input type="email" name="email" required&gt;</code></td>
+<td>Email validation</td>
+</tr>
+
+<tr>
+<td>Password</td>
+<td><code>&lt;input type="password" name="password" minlength="6"&gt;</code></td>
+<td>Secure input</td>
+</tr>
+
+<tr>
+<td>Age</td>
+<td><code>&lt;input type="number" name="age" min="1" max="100"&gt;</code></td>
+<td>Numeric input</td>
+</tr>
+
+<tr>
+<td>Mobile</td>
+<td><code>&lt;input type="tel" name="mobile" pattern="[0-9]{10}"&gt;</code></td>
+<td>Phone validation</td>
+</tr>
+
+<tr>
+<td>Date of Birth</td>
+<td><code>&lt;input type="date" name="dob"&gt;</code></td>
+<td>Date picker</td>
+</tr>
+
+<tr>
+<td>Profile Image</td>
+<td><code>&lt;input type="file" name="image" accept="image/*" multiple&gt;</code></td>
+<td>Upload images</td>
+</tr>
+
+<tr>
+<td>Resume</td>
+<td><code>&lt;input type="file" name="resume" accept=".pdf,.doc"&gt;</code></td>
+<td>Document upload</td>
+</tr>
+
+<tr>
+<td>Message</td>
+<td><code>&lt;textarea name="message"&gt;&lt;/textarea&gt;</code></td>
+<td>Multi-line text</td>
+</tr>
+
+<tr>
+<td>City</td>
+<td><code>&lt;select name="city"&gt;&lt;option&gt;Delhi&lt;/option&gt;&lt;/select&gt;</code></td>
+<td>Dropdown</td>
+</tr>
+
+<tr>
+<td>Submit</td>
+<td><code>&lt;button type="submit"&gt;Submit&lt;/button&gt;</code></td>
+<td>Send form</td>
+</tr>
+
+<tr>
+<td>Form Wrapper</td>
+<td>
+<code>
+&lt;form action="/submit" method="POST" enctype="multipart/form-data"&gt;...&lt;/form&gt;
+</code>
+</td>
+<td>Main container + file upload support</td>
+</tr>
+
+</table>
+
+<!-- FORM ATTR -->
+<h2>2. Form Attributes</h2>
+<table>
+<tr><th>Attr</th><th>Example</th><th>Use</th></tr>
+<tr><td>action</td><td>/save</td><td>Submit URL</td></tr>
+<tr><td>method</td><td>POST / GET</td><td>POST secure, GET URL</td></tr>
+<tr><td>enctype</td><td>multipart/form-data</td><td>File upload</td></tr>
+<tr><td>autocomplete</td><td>on/off</td><td>Auto fill</td></tr>
+<tr><td>novalidate</td><td>novalidate</td><td>Disable validation</td></tr>
+<tr><td>target</td><td>_blank</td><td>New tab</td></tr>
+</table>
+
+<!-- INPUT TYPES (ENHANCED) -->
+<h2>3. Input Types</h2>
+
+<table>
+<tr>
+    <th>Type</th>
+    <th>Example</th>
+    <th>Real Use</th>
+</tr>
+
+<tr>
+<td><code>text</code></td>
+<td><code>&lt;input type="text" placeholder="Enter name"&gt;</code></td>
+<td>Basic text input (name, title)</td>
+</tr>
+
+<tr>
+<td><code>email</code></td>
+<td><code>&lt;input type="email" required&gt;</code></td>
+<td>Email validation (auto check @)</td>
+</tr>
+
+<tr>
+<td><code>password</code></td>
+<td><code>&lt;input type="password"&gt;</code></td>
+<td>Hidden characters</td>
+</tr>
+
+<tr>
+<td><code>number</code></td>
+<td><code>&lt;input type="number" min="1" max="100"&gt;</code></td>
+<td>Numeric input (age, quantity)</td>
+</tr>
+
+<tr>
+<td><code>tel</code></td>
+<td><code>&lt;input type="tel" pattern="[0-9]{10}"&gt;</code></td>
+<td>Phone input (mobile keyboard)</td>
+</tr>
+
+<tr>
+<td><code>url</code></td>
+<td><code>&lt;input type="url"&gt;</code></td>
+<td>Website link validation</td>
+</tr>
+
+<tr>
+<td><code>search</code></td>
+<td><code>&lt;input type="search"&gt;</code></td>
+<td>Search field (UI optimized)</td>
+</tr>
+
+<tr>
+<td><code>date</code></td>
+<td><code>&lt;input type="date"&gt;</code></td>
+<td>Date picker</td>
+</tr>
+
+<tr>
+<td><code>time</code></td>
+<td><code>&lt;input type="time"&gt;</code></td>
+<td>Time picker</td>
+</tr>
+
+<tr>
+<td><code>datetime-local</code></td>
+<td><code>&lt;input type="datetime-local"&gt;</code></td>
+<td>Date + time</td>
+</tr>
+
+<tr>
+<td><code>month</code></td>
+<td><code>&lt;input type="month"&gt;</code></td>
+<td>Select month</td>
+</tr>
+
+<tr>
+<td><code>week</code></td>
+<td><code>&lt;input type="week"&gt;</code></td>
+<td>Select week</td>
+</tr>
+
+<tr>
+<td><code>color</code></td>
+<td><code>&lt;input type="color"&gt;</code></td>
+<td>Color picker</td>
+</tr>
+
+<tr>
+<td><code>range</code></td>
+<td><code>&lt;input type="range" min="0" max="100"&gt;</code></td>
+<td>Slider (volume, rating)</td>
+</tr>
+
+<tr>
+<td><code>file</code></td>
+<td><code>&lt;input type="file" accept="image/*"&gt;</code></td>
+<td>Upload files</td>
+</tr>
+
+<tr>
+<td><code>hidden</code></td>
+<td><code>&lt;input type="hidden" value="123"&gt;</code></td>
+<td>Send hidden data to backend</td>
+</tr>
+
+<tr>
+<td><code>checkbox</code></td>
+<td>
+<code>
+&lt;input type="checkbox"&gt; Agree
+</code>
+</td>
+<td>Multiple selection</td>
+</tr>
+
+<tr>
+<td><code>radio</code></td>
+<td>
+<code>
+&lt;input type="radio" name="g"&gt; Male
+</code>
+</td>
+<td>Single selection (same name group)</td>
+</tr>
+
+<tr>
+<td><code>submit</code></td>
+<td><code>&lt;input type="submit" value="Save"&gt;</code></td>
+<td>Submit form</td>
+</tr>
+
+<tr>
+<td><code>reset</code></td>
+<td><code>&lt;input type="reset"&gt;</code></td>
+<td>Clear all fields</td>
+</tr>
+
+<tr>
+<td><code>button</code></td>
+<td><code>&lt;input type="button" value="Click"&gt;</code></td>
+<td>Custom JS action</td>
+</tr>
+
+<tr>
+<td><code>image</code></td>
+<td><code>&lt;input type="image" src="btn.png"&gt;</code></td>
+<td>Image as submit button</td>
+</tr>
+
+</table>
+
+<!-- INPUT ATTR -->
+<h2>4. Input Attributes</h2>
+<table>
+<tr><th>Attr</th><th>Example</th><th>Use</th></tr>
+<tr><td>name</td><td>name="email"</td><td>Backend key</td></tr>
+<tr><td>value</td><td>value="123"</td><td>Default</td></tr>
+<tr><td>placeholder</td><td>Enter name</td><td>Hint</td></tr>
+<tr><td>required</td><td>required</td><td>Mandatory</td></tr>
+<tr><td>readonly</td><td>readonly</td><td>Read only</td></tr>
+<tr><td>disabled</td><td>disabled</td><td>Disabled</td></tr>
+<tr><td>maxlength</td><td>maxlength="10"</td><td>Limit</td></tr>
+<tr><td>min/max</td><td>min="1"</td><td>Range</td></tr>
+<tr><td>step</td><td>step="0.1"</td><td>Step</td></tr>
+<tr><td>pattern</td><td>[0-9]{10}</td><td>Regex</td></tr>
+<tr><td>autofocus</td><td>autofocus</td><td>Auto focus</td></tr>
+<tr><td>multiple</td><td>multiple</td><td>Multi file</td></tr>
+<tr><td>accept</td><td>image/*</td><td>File type</td></tr>
+<tr><td>checked</td><td>checked</td><td>Default check</td></tr>
+<tr><td>inputmode</td><td>numeric</td><td>Mobile keyboard</td></tr>
+</table>
+
+<!-- FILE ACCEPT -->
+<h2>5. File Accept</h2>
+
+<table>
+<tr>
+    <th>Use</th>
+    <th>Example</th>
+    <th>Use</th>
+    <th>Example</th>
+</tr>
+
+<tr>
+<td>Images</td>
+<td><code>&lt;input type="file" accept="image/*"&gt;</code></td>
+
+<td>HTML</td>
+<td><code>&lt;input type="file" accept="text/html"&gt;</code></td>
+</tr>
+
+<tr>
+<td>Video</td>
+<td><code>&lt;input type="file" accept="video/*"&gt;</code></td>
+
+<td>Audio</td>
+<td><code>&lt;input type="file" accept="audio/*"&gt;</code></td>
+</tr>
+
+<tr>
+<td>PDF</td>
+<td><code>&lt;input type="file" accept=".pdf"&gt;</code></td>
+
+<td>Docs</td>
+<td><code>&lt;input type="file" accept=".pdf,.doc,.docx"&gt;</code></td>
+</tr>
+
+<tr>
+<td>Mixed</td>
+<td><code>&lt;input type="file" accept="image/*,.pdf" multiple&gt;</code></td>
+
+<td>Specific Img</td>
+<td><code>&lt;input type="file" accept="image/png,image/jpeg"&gt;</code></td>
+</tr>
+
+</table>
+
+<!-- FORM TAGS (ENHANCED) -->
+<h2>6. All Form Tags</h2>
+
+<table>
+<tr>
+    <th>Tag</th>
+    <th>Example</th>
+    <th>Real Use</th>
+</tr>
+
+<tr>
+<td><code>&lt;label&gt;</code></td>
+<td>
+<code>
+&lt;label for="email"&gt;Email&lt;/label&gt;<br>
+&lt;input id="email"&gt;
+</code>
+</td>
+<td>Input ko label se connect karta hai (click = focus)</td>
+</tr>
+
+<tr>
+<td><code>&lt;textarea&gt;</code></td>
+<td>
+<code>&lt;textarea rows="3"&gt;&lt;/textarea&gt;</code>
+</td>
+<td>Multi-line text (message, comments)</td>
+</tr>
+
+<tr>
+<td><code>&lt;select&gt;</code></td>
+<td>
+<code>
+&lt;select&gt;<br>
+&lt;option&gt;Delhi&lt;/option&gt;<br>
+&lt;/select&gt;
+</code>
+</td>
+<td>Dropdown selection</td>
+</tr>
+
+<tr>
+<td><code>&lt;option&gt;</code></td>
+<td>
+<code>&lt;option value="delhi"&gt;Delhi&lt;/option&gt;</code>
+</td>
+<td>Select ke andar ek option define karta hai</td>
+</tr>
+
+<tr>
+<td><code>&lt;optgroup&gt;</code></td>
+<td>
+<code>
+&lt;select&gt;<br>
+&lt;optgroup label="India"&gt;<br>
+&lt;option&gt;Delhi&lt;/option&gt;<br>
+&lt;/optgroup&gt;<br>
+&lt;/select&gt;
+</code>
+</td>
+<td>Options ko group karta hai</td>
+</tr>
+
+<tr>
+<td><code>&lt;button&gt;</code></td>
+<td>
+<code>&lt;button type="submit"&gt;Save&lt;/button&gt;</code>
+</td>
+<td>Form submit ya JS action</td>
+</tr>
+
+<tr>
+<td><code>&lt;fieldset&gt;</code></td>
+<td>
+<code>
+&lt;fieldset&gt;<br>
+&lt;legend&gt;User Info&lt;/legend&gt;<br>
+...<br>
+&lt;/fieldset&gt;
+</code>
+</td>
+<td>Form fields ko group karta hai</td>
+</tr>
+
+<tr>
+<td><code>&lt;legend&gt;</code></td>
+<td>
+<code>&lt;legend&gt;Personal Info&lt;/legend&gt;</code>
+</td>
+<td>Fieldset ka title</td>
+</tr>
+
+<tr>
+<td><code>&lt;datalist&gt;</code></td>
+<td>
+<code>
+&lt;input list="cities"&gt;<br>
+&lt;datalist id="cities"&gt;<br>
+&lt;option value="Delhi"&gt;<br>
+&lt;/datalist&gt;
+</code>
+</td>
+<td>Auto suggestions (like search hint)</td>
+</tr>
+
+<tr>
+<td><code>&lt;output&gt;</code></td>
+<td>
+<code>&lt;output&gt;Result&lt;/output&gt;</code>
+</td>
+<td>Calculation result show (JS ke sath)</td>
+</tr>
+
+<tr>
+<td><code>&lt;progress&gt;</code></td>
+<td>
+<code>&lt;progress value="70" max="100"&gt;&lt;/progress&gt;</code>
+</td>
+<td>Loading/progress bar</td>
+</tr>
+
+<tr>
+<td><code>&lt;meter&gt;</code></td>
+<td>
+<code>&lt;meter value="0.6"&gt;&lt;/meter&gt;</code>
+</td>
+<td>Measurement (battery, score)</td>
+</tr>
+
+</table>
+
+<!-- GLOBAL ATTRIBUTES (ENHANCED) -->
+<h2>7. Global Attributes (With Real Examples)</h2>
+
+<table>
+<tr>
+    <th>Attribute</th>
+    <th>Example</th>
+    <th>Real Use</th>
+</tr>
+
+<tr>
+<td><code>id</code></td>
+<td><code>&lt;input id="email"&gt;</code></td>
+<td>Unique element (JS + label link)<br>
+<small>&lt;label for="email"&gt;</small></td>
+</tr>
+
+<tr>
+<td><code>class</code></td>
+<td><code>&lt;div class="card red"&gt;</code></td>
+<td>CSS styling / multiple reuse</td>
+</tr>
+
+<tr>
+<td><code>style</code></td>
+<td><code>&lt;p style="color:red"&gt;</code></td>
+<td>Quick inline styling (avoid in production)</td>
+</tr>
+
+<tr>
+<td><code>title</code></td>
+<td><code>&lt;button title="Save Data"&gt;</code></td>
+<td>Hover tooltip</td>
+</tr>
+
+<tr>
+<td><code>hidden</code></td>
+<td><code>&lt;div hidden&gt;</code></td>
+<td>Hide element (still in DOM)</td>
+</tr>
+
+<tr>
+<td><code>data-*</code></td>
+<td><code>&lt;button data-id="101"&gt;</code></td>
+<td>Store custom data for JS<br>
+<small>JS: element.dataset.id</small></td>
+</tr>
+
+<tr>
+<td><code>tabindex</code></td>
+<td><code>&lt;input tabindex="1"&gt;</code></td>
+<td>Keyboard navigation order</td>
+</tr>
+
+<tr>
+<td><code>contenteditable</code></td>
+<td><code>&lt;div contenteditable&gt;Edit me&lt;/div&gt;</code></td>
+<td>Make text editable</td>
+</tr>
+
+<tr>
+<td><code>draggable</code></td>
+<td><code>&lt;div draggable="true"&gt;</code></td>
+<td>Drag & drop support</td>
+</tr>
+
+<tr>
+<td><code>spellcheck</code></td>
+<td><code>&lt;textarea spellcheck="true"&gt;</code></td>
+<td>Spell check enable/disable</td>
+</tr>
+
+</table>
+</body>
+</html>
